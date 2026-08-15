@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnipLink | Premium URL Shortener</title>
+    <meta name="description" content="A modern, high-speed, secure client-side URL shortener. No database, completely private and fast.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Animated backgrounds -->
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo-container">
+                <span class="logo-icon">⚡</span>
+                <h1>SnipLink</h1>
+            </div>
+            <p>Shorten, share, and track your links with ease.</p>
+        </header>
+
+        <!-- Main Card Section -->
+        <main class="glass-panel">
+            <form id="url-form" novalidate>
+                <div class="input-group">
+                    <label for="url-input">Shorten a long link</label>
+                    <div class="form-row">
+                        <div class="input-wrapper">
+                            <span class="input-icon">🔗</span>
+                            <input 
+                                type="url" 
+                                id="url-input" 
+                                class="url-input" 
+                                placeholder="Paste your long URL here (e.g. google.com)..." 
+                                autocomplete="off"
+                                required
+                            >
+                        </div>
+                        <button type="submit" class="btn-primary" id="btn-submit">
+                            Shorten Link
+                        </button>
+                    </div>
+                </div>
+                <!-- Validation error message -->
+                <div id="error-msg" class="error-msg">
+                    Please enter a valid URL.
+                </div>
+            </form>
+
+            <!-- Result Card (appears dynamically) -->
+            <div id="result-card" class="result-card">
+                <div class="result-header">
+                    <span class="result-title">Your shortened link is ready!</span>
+                </div>
+                <div class="result-content">
+                    <a href="#" id="shortened-url-text" class="shortened-url-text" target="_blank"></a>
+                    <div class="result-actions">
+                        <button id="btn-copy" class="btn-action" title="Copy to clipboard">📋 Copy</button>
+                        <button id="btn-qr" class="btn-action" title="Get QR Code">📱 QR Code</button>
+                    </div>
+                </div>
+                
+                <!-- QR Code Sub-panel -->
+                <div id="qr-container" class="qr-container">
+                    <img id="qr-img" class="qr-img" src="" alt="QR Code">
+                    <span class="qr-label">Scan this QR code to access the URL</span>
+                </div>
+            </div>
+        </main>
+
+        <!-- History Dashboard -->
+        <section class="glass-panel history-section">
+            <div class="history-header">
+                <h2 class="history-title">My Shortened Links</h2>
+                <button id="btn-clear-all" class="btn-clear-all">Clear All</button>
+            </div>
+            
+            <div id="history-list" class="history-list">
+                <!-- History items populated dynamically by JS -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 SnipLink. Made with ❤️ using HTML, CSS, & JS.</p>
+    </footer>
+
+    <!-- Redirection / Link loading Overlay Screen -->
+    <div id="redirect-overlay" class="redirect-overlay">
+        <!-- Loading State -->
+        <div id="redirect-status">
+            <div class="spinner"></div>
+            <h2 class="redirect-title">Redirecting you...</h2>
+            <p class="redirect-sub">You are being sent to:</p>
+            <a href="#" id="redirect-url" class="redirect-url"></a>
+            <p class="redirect-sub">Please wait a moment.</p>
+        </div>
+
+        <!-- 404 Error State -->
+        <div id="error-screen" class="error-screen">
+            <span class="error-icon">⚠️</span>
+            <h2 class="redirect-title">Short Link Not Found</h2>
+            <p class="redirect-sub">The short URL you requested does not exist or has been deleted.</p>
+            <button id="btn-go-home" class="btn-primary" style="margin-top: 1rem; padding: 0.8rem 1.5rem;">
+                Back to Dashboard
+            </button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
